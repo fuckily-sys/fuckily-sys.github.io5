@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Snow Man 官方風格粉絲概念站｜D.D. 舞動奇蹟，日本 STARTO Entertainment 九人男子偶像團體成員檔案、經典組合、綜藝與影音專區。">
+  <meta name="theme-color" content="#07090e">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Snow Man 官方風格粉絲概念站｜D.D. 舞動奇蹟</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090e'/%3E%3Cpath d='M32 10v44M13 21l38 22M51 21L13 43' stroke='%23e2e8f0' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+  <!-- Background Canvas for Falling Snowflakes -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-1" id="ambientGlow1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header id="siteHeader">
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo" aria-label="Snow Man 回到頂部">
+        <i class="fa-regular fa-snowflake logo-icon" id="brandSnowflake" aria-hidden="true"></i>
+        <span class="brand-title">Snow Man</span>
+      </a>
+
+      <ul class="nav-menu" aria-label="主導覽選單">
+        <li><a href="#about" class="nav-link">關於團體</a></li>
+        <li><a href="#penlight" class="nav-link">應援手燈</a></li>
+        <li><a href="#members" class="nav-link">團員介紹</a></li>
+        <li><a href="#units" class="nav-link">經典組合</a></li>
+        <li><a href="#shows" class="nav-link">專屬綜藝</a></li>
+        <li><a href="#discography" class="nav-link">百萬單曲</a></li>
+        <li><a href="#style" class="nav-link">舞台風格</a></li>
+        <li><a href="#video" class="nav-link">影音專區</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cheer-btn" id="cheerBlastBtn" type="button" title="觸發全螢幕雪花彩帶慶祝">
+          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> 奇蹟應援
+        </button>
+        <a href="https://www.youtube.com/channel/UCuFPaemAaMR8R5cHzjy23dQ" target="_blank" rel="noopener noreferrer" class="nav-btn-youtube">
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube
+        </a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <i class="fa-solid fa-bars" id="mobileMenuIcon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="行動版導覽選單">
+    <ul class="mobile-nav-list">
+      <li><a href="#about" class="mobile-nav-link">關於團體</a></li>
+      <li><a href="#penlight" class="mobile-nav-link">應援手燈</a></li>
+      <li><a href="#members" class="mobile-nav-link">團員介紹</a></li>
+      <li><a href="#units" class="mobile-nav-link">經典組合</a></li>
+      <li><a href="#shows" class="mobile-nav-link">專屬綜藝</a></li>
+      <li><a href="#discography" class="mobile-nav-link">百萬單曲</a></li>
+      <li><a href="#style" class="mobile-nav-link">舞台風格</a></li>
+      <li><a href="#video" class="mobile-nav-link">影音專區</a></li>
+    </ul>
+    <div class="mobile-nav-actions">
+      <button class="cheer-btn" id="mobileCheerBlastBtn" type="button">
+        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> 奇蹟應援
+      </button>
+      <a href="https://www.youtube.com/channel/UCuFPaemAaMR8R5cHzjy23dQ" target="_blank" rel="noopener noreferrer" class="nav-btn-youtube">
+        <i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube
+      </a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-badge-group">
+        <span class="hero-badge"><i class="fa-solid fa-crown" aria-hidden="true"></i> STARTO Entertainment</span>
+        <span class="hero-badge"><i class="fa-solid fa-bolt" aria-hidden="true"></i> 2020 DEBUT</span>
+        <span class="hero-badge"><i class="fa-solid fa-users" aria-hidden="true"></i> 9 MEMBERS</span>
+      </div>
+
+      <h1 class="hero-title">Snow Man</h1>
+
+      <div class="hero-slogan">
+        <span class="highlight">D.D. 舞動奇蹟</span> ｜ 日本星達拓超人氣九人男子偶像團體
+      </div>
+
+      <!-- 團體照封面展示區 (3:2 比例不裁頭，點擊可全螢幕檢視) -->
+      <div class="hero-cover-wrapper">
+        <div class="hero-cover-frame" id="heroCoverTrigger" role="button" tabindex="0" aria-label="點擊放大檢視 Snow Man 團體全圖">
+          <img
+            id="heroCoverImg"
+            src="../圖片/團體照.jpg"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='圖片/團體照.jpg';}"
+            alt="Snow Man 全體九人官方形象封面照"
+            class="hero-cover-img"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <div class="hero-cover-overlay">
+            <div class="hero-cover-caption">
+              <h3>SNOW MAN OFFICIAL GROUP VISUAL</h3>
+              <p>岩本照 ‧ 深澤辰哉 ‧ 渡邊翔太 ‧ 阿部亮平 ‧ 宮舘涼太 ‧ 佐久間大介 ‧ 向井康二 ‧ 目黑蓮 ‧ Raul</p>
+            </div>
+            <span class="hero-cover-badge">
+              <i class="fa-solid fa-expand" aria-hidden="true"></i> 點擊放大全螢幕
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-desc">
+        雪白與炫彩黑交織，極簡冷色調視覺體驗。<br>
+        以高難度特技翻滾、壓倒性同步舞蹈與極致綜藝感，震撼亞洲舞台。
+      </p>
+
+      <div class="hero-actions">
+        <a href="#members" class="btn-primary">
+          <i class="fa-solid fa-id-card" aria-hidden="true"></i> 探索九位成員
+        </a>
+        <a href="#video" class="btn-secondary">
+          <i class="fa-solid fa-play" aria-hidden="true"></i> 欣賞舞台影音
+        </a>
+      </div>
+
+      <button class="scroll-indicator" id="heroScrollBtn" type="button" aria-label="捲動至團體簡介">
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+    </section>
+
+    <!-- About Section -->
+    <section class="container reveal" id="about">
+      <div class="section-header">
+        <span class="section-tag">INTRODUCTION</span>
+        <h2 class="section-title">團體簡介</h2>
+        <p class="section-subtitle">歷經多年磨練淬鍊，成就無可取代的壓倒性現場爆發力</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-quote">
+            「歷經多年舞台劇鍛鍊，展現壓倒性的現場舞蹈實力與強大團結力。」
+          </div>
+          <p class="about-text">
+            Snow Man 於 2020 年 1 月 22 日正式出道，隸屬於日本 STARTO Entertainment。成員們經過多年的小傑尼斯（Jr.）時期以及在《瀧澤歌舞伎》等大型舞台劇的深厚修練，奠定了超群絕倫的特技動作與舞台掌控力。
+          </p>
+          <p class="about-text">
+            在舞台上散發冷酷俐落與高超爆發力，在綜藝節目中展現親切隨和與極致幽默的反差萌，迅速風靡全日本並掀起亞洲狂潮。
+          </p>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat-box">
+            <div class="stat-number">9</div>
+            <div class="stat-label">獨特魅力成員</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">2020</div>
+            <div class="stat-label">正式出道年份</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">#1</div>
+            <div class="stat-label">百萬白金銷量紀錄</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Virtual Penlight Section -->
+    <section class="container penlight-section-wrap reveal" id="penlight">
+      <div class="penlight-section">
+        <div class="penlight-header">
+          <div class="penlight-title-box">
+            <h3><i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i> 虛擬手燈應援色切換（ペンライト）</h3>
+            <p>點擊下方成員專屬代表色，即時點亮應援手燈並變換整站微光氛圍（自動記憶你的選擇）</p>
+          </div>
+          <div class="penlight-palette" id="penlightChips" role="group" aria-label="選擇成員應援色"></div>
+        </div>
+
+        <div class="current-penlight-display">
+          <div class="penlight-stick">
+            <div class="penlight-glow-bulb" id="penlightBulb" aria-hidden="true"></div>
+            <div>
+              <div class="penlight-meta-label">CURRENT MEMBER COLOR</div>
+              <div class="penlight-meta-name" id="currentPenlightName">Raul ｜ 純白 (White)</div>
+            </div>
+          </div>
+
+          <button class="filter-btn" id="randomPenlightBtn" type="button">
+            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> 隨機切換應援
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members Section -->
+    <section class="container reveal" id="members">
+      <div class="section-header">
+        <span class="section-tag">MEMBERS PROFILE</span>
+        <h2 class="section-title">九人九色・團員陣容</h2>
+        <p class="section-subtitle">點擊卡片查看各成員寫真照片、代表色、專屬定位與特色介紹</p>
+      </div>
+
+      <div class="members-controls" role="group" aria-label="篩選成員分類">
+        <button class="filter-btn member-filter-btn active" type="button" data-filter="all" aria-pressed="true">
+          全部成員 <span class="filter-count">9</span>
+        </button>
+        <button class="filter-btn member-filter-btn" type="button" data-filter="dance" aria-pressed="false">
+          舞蹈 / 特技 <span class="filter-count">3</span>
+        </button>
+        <button class="filter-btn member-filter-btn" type="button" data-filter="vocal" aria-pressed="false">
+          主唱 / 視覺 <span class="filter-count">3</span>
+        </button>
+        <button class="filter-btn member-filter-btn" type="button" data-filter="variety" aria-pressed="false">
+          綜藝 / 知性 <span class="filter-count">3</span>
+        </button>
+      </div>
+
+      <div class="members-grid" id="membersContainer"></div>
+    </section>
+
+    <!-- Sub-Units & Pairings -->
+    <section class="container reveal" id="units">
+      <div class="section-header">
+        <span class="section-tag">SUB-UNITS &amp; PAIRINGS</span>
+        <h2 class="section-title">粉絲津津樂道的經典組合</h2>
+        <p class="section-subtitle">團內深厚無比的革命情感與青梅竹馬羈絆，造就話題十足的化學反應</p>
+      </div>
+
+      <div class="units-grid">
+        <div class="unit-card featured">
+          <span class="unit-badge yuri">幼馴染的奇蹟</span>
+          <h4 class="unit-title">ゆり組 (百合組)</h4>
+          <div class="unit-members">渡邊翔太 ✕ 宮舘涼太</div>
+          <p class="unit-desc">從幼稚園「百合組」便是同班青梅竹馬！一路就讀同所國中、高中、大學，並一同進入事務所出道，擁有全日本演藝圈最傳奇浪漫的真實幼馴染羈絆。</p>
+        </div>
+
+        <div class="unit-card">
+          <span class="unit-badge">同期＆惡友</span>
+          <h4 class="unit-title">なべふか (渡澤)</h4>
+          <div class="unit-members">渡邊翔太 ✕ 深澤辰哉</div>
+          <p class="unit-desc">從小傑尼斯時期就一同奮鬥的最年長組與惡友組合，互相吐槽毫無保留，默契滿分。</p>
+        </div>
+
+        <div class="unit-card">
+          <span class="unit-badge">雙壁兄弟</span>
+          <h4 class="unit-title">めめラウ (目蓮拉)</h4>
+          <div class="unit-members">目黑蓮 ✕ Raul</div>
+          <p class="unit-desc">雙雙擁有超長身比例，宛如親兄弟般彼此扶持、互相寵溺，是舞台與時尚圈的視覺焦點。</p>
+        </div>
+
+        <div class="unit-card">
+          <span class="unit-badge">共通點 Zero</span>
+          <h4 class="unit-title">あべさく (阿佐)</h4>
+          <div class="unit-members">阿部亮平 ✕ 佐久間大介</div>
+          <p class="unit-desc">表面上一個是動漫特技狂、一個是理科氣象碩士，性格完全相反卻感情極好、經常同遊。</p>
+        </div>
+
+        <div class="unit-card">
+          <span class="unit-badge">雙柱軸心</span>
+          <h4 class="unit-title">いわふか (岩深)</h4>
+          <div class="unit-members">岩本照 ✕ 深澤辰哉</div>
+          <p class="unit-desc">Snow Man 的夫妻／雙親擔當。隊長與精神支柱攜手走過十餘年，支撐全團前進的堅固基石。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regular TV Shows & Variety -->
+    <section class="container reveal" id="shows">
+      <div class="section-header">
+        <span class="section-tag">VARIETY SHOWS</span>
+        <h2 class="section-title">官方冠名與代表綜藝</h2>
+        <p class="section-subtitle">毫無偶像包袱的反差萌幽默，席捲全世代觀眾的人氣節目</p>
+      </div>
+
+      <div class="shows-grid">
+        <div class="show-card">
+          <span class="show-badge"><i class="fa-solid fa-tv" aria-hidden="true"></i> TBS 黃金檔冠名綜藝</span>
+          <h3 class="show-title">《それSnow Manにやらせて下さい》</h3>
+          <p class="show-desc">
+            簡稱「SoreSno (それスノ)」。由 Snow Man 全員出演的高人氣挑戰綜藝，從深夜檔升格至每週五晚間黃金八點檔播出。包含招牌單元「9人連續完美舞蹈挑戰」與外景打工企劃。
+          </p>
+          <ul class="show-highlights">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> 全國各大舞團與職業藝人同台舞蹈對決</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> 展現極致綜藝感、全力以赴的熱血與爆笑</li>
+          </ul>
+        </div>
+
+        <div class="show-card">
+          <span class="show-badge"><i class="fa-brands fa-youtube" aria-hidden="true"></i> 官方 YouTube 頻道每週常規</span>
+          <h3 class="show-title">《Snow Man YouTube 每週三更新》</h3>
+          <p class="show-desc">
+            每週三固定放送的官方 YouTube 企劃！包含人狼遊戲、料理對決、密室逃脫、狼人殺與自製短劇等，累積數百萬觀看次數，是粉絲每週必看的精神糧食。
+          </p>
+          <ul class="show-highlights">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> 成員私下私服互動與自然相處的真實面貌</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> 舞蹈練習室（Dance Practice）首播大本營</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discography Timeline -->
+    <section class="container reveal" id="discography">
+      <div class="section-header">
+        <span class="section-tag">DISCOGRAPHY MILESTONES</span>
+        <h2 class="section-title">音樂里程碑與百萬金曲</h2>
+        <p class="section-subtitle">打破日本樂壇紀錄，橫掃 Oricon 與 Billboard 榜單的實力軌跡</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item left">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2020.01</div>
+            <h4 class="timeline-title">出道單曲《D.D. / Imitation Rain》</h4>
+            <p class="timeline-desc">與 SixTONES 共同雙出道，締造令和首張出道單曲百萬銷量奇蹟，空中後空翻震撼樂壇。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item right">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2020.10</div>
+            <h4 class="timeline-title">2nd Single《KISSIN' MY LIPS / Stories》</h4>
+            <p class="timeline-desc">結合椅子舞展現極致性感與長腿優勢，《Stories》作為動畫《黑色五葉草》第 11 首片頭曲（OP11）。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item left">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2021.01</div>
+            <h4 class="timeline-title">3rd Single《Grandeur》</h4>
+            <p class="timeline-desc">動畫《黑色五葉草》第 13 首片頭曲（OP13）！被譽為團體史上最高難度舞蹈曲目，高速同步率與疾走電子節奏，再度突破百萬銷量。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item right">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2021.12</div>
+            <h4 class="timeline-title">5th Single《Secret Touch》</h4>
+            <p class="timeline-desc">目黑蓮主演日劇《被擦掉的初戀》主題曲，細膩感傷的抒情曲風展現全新魅力。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item left">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2023.09</div>
+            <h4 class="timeline-title">9th Single《Dangerholic》</h4>
+            <p class="timeline-desc">目黑蓮主演日劇《一兆＄遊戲》主題曲，歡快搖滾與刺激舞台再度引爆亞洲熱潮。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item right">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-content">
+            <div class="timeline-year">2024.10</div>
+            <h4 class="timeline-title">4th Album《RAYS》</h4>
+            <p class="timeline-desc">突破性專輯並展開五大巨蛋巡迴演出，展現橫跨日本演藝頂點的超人氣團體威勢。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Style Section -->
+    <section class="container reveal" id="style">
+      <div class="section-header">
+        <span class="section-tag">PERFORMANCE &amp; MUSIC</span>
+        <h2 class="section-title">專屬風格與特色</h2>
+        <p class="section-subtitle">兼具爆發特技與極高同步率的極致舞台哲學</p>
+      </div>
+
+      <div class="style-grid">
+        <div class="style-card">
+          <div class="style-icon-wrapper">
+            <i class="fa-solid fa-person-running" aria-hidden="true"></i>
+          </div>
+          <h3 class="style-card-title">高難度特技翻滾</h3>
+          <p class="style-card-desc">
+            多年舞台劇修練造就的頂級肢體控制力。後空翻、空中旋轉與隊形穿梭一氣呵成，展現視覺震撼的壓倒性現場力量。
+          </p>
+        </div>
+
+        <div class="style-card">
+          <div class="style-icon-wrapper">
+            <i class="fa-solid fa-bolt-lightning" aria-hidden="true"></i>
+          </div>
+          <h3 class="style-card-title">現代電音與疾走曲風</h3>
+          <p class="style-card-desc">
+            從出道神曲《D.D.》至多首主打，音樂巧妙融合高速電子節奏、強烈重低音與現代流行旋律，打造最具穿透力的聽覺體驗。
+          </p>
+        </div>
+
+        <div class="style-card">
+          <div class="style-icon-wrapper">
+            <i class="fa-solid fa-face-laugh-squint" aria-hidden="true"></i>
+          </div>
+          <h3 class="style-card-title">親和幽默綜藝感</h3>
+          <p class="style-card-desc">
+            舞台下毫無偶像包袱，九人默契十足的吐槽與自黑搞笑，形成致命的反差萌魅力，深受跨世代粉絲喜愛。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="container reveal" id="video">
+      <div class="section-header">
+        <span class="section-tag">OFFICIAL MEDIA</span>
+        <h2 class="section-title">影音專區</h2>
+        <p class="section-subtitle">點選切換欣賞經典 MV 與高難度練習室版本</p>
+      </div>
+
+      <div class="video-wrapper">
+        <div class="video-tabs" role="tablist" aria-label="選擇官方影片">
+          <button class="video-tab-btn active" type="button" role="tab" aria-selected="true"
+            data-video-id="rSD7jb4Xjq8"
+            data-src="https://www.youtube.com/embed/rSD7jb4Xjq8?rel=0"
+            data-watch="https://www.youtube.com/watch?v=rSD7jb4Xjq8"
+            data-title="Snow Man「D.D.」MV (YouTube ver.)"
+            data-desc="出道紀念曲｜極致舞蹈同步率與空中翻滾視覺衝擊">
+            出道單曲《D.D.》
+          </button>
+          <button class="video-tab-btn" type="button" role="tab" aria-selected="false"
+            data-video-id="ufc54RdoitM"
+            data-src="https://www.youtube.com/embed/ufc54RdoitM?rel=0"
+            data-watch="https://www.youtube.com/watch?v=ufc54RdoitM"
+            data-title="Snow Man「カリスマックス」Music Video"
+            data-desc="數位單曲《カリスマックス》｜強烈造型反差與洗腦能量爆發">
+            《カリスマックス》MV
+          </button>
+          <button class="video-tab-btn" type="button" role="tab" aria-selected="false"
+            data-video-id="M-KI3GV3beQ"
+            data-src="https://www.youtube.com/embed/M-KI3GV3beQ?rel=0"
+            data-watch="https://www.youtube.com/watch?v=M-KI3GV3beQ"
+            data-title="Snow Man 'SAVE YOUR HEART' Dance Practice"
+            data-desc="4K 舞蹈練習室｜高難度走位與絕佳默契展現真實舞力">
+            舞蹈練習《SAVE YOUR HEART》
+          </button>
+          <button class="video-tab-btn" type="button" role="tab" aria-selected="false"
+            data-video-id="7RyewjSWnFo"
+            data-src="https://www.youtube.com/embed/7RyewjSWnFo?rel=0"
+            data-watch="https://www.youtube.com/watch?v=7RyewjSWnFo"
+            data-title="Snow Man「Grandeur」MV (YouTube ver.)"
+            data-desc="動畫《黑色五葉草》OP13｜公認最耗費體能的高難度疾走感代表曲">
+            百萬神曲《Grandeur》
+          </button>
+          <button class="video-tab-btn" type="button" role="tab" aria-selected="false"
+            data-video-id="lfVfBqkk2Vo"
+            data-src="https://www.youtube.com/embed/lfVfBqkk2Vo?rel=0"
+            data-watch="https://www.youtube.com/watch?v=lfVfBqkk2Vo"
+            data-title="Snow Man「Crazy F-R-E-S-H Beat」Dance Video"
+            data-desc="隊長岩本照操刀編舞，中毒性舞步瘋傳全網">
+            舞蹈練習《Crazy F-R-E-S-H Beat》
+          </button>
+        </div>
+
+        <div class="video-frame-container">
+          <iframe
+            id="mainVideoPlayer"
+            src="about:blank"
+            title="Snow Man「D.D.」MV (YouTube ver.)"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+          <div class="video-poster-overlay" id="videoPosterOverlay">
+            <img id="videoPosterImg" class="video-poster-img" src="https://i.ytimg.com/vi/rSD7jb4Xjq8/maxresdefault.jpg" alt="影片縮圖預覽">
+            <div class="video-poster-shade" aria-hidden="true"></div>
+            <div class="video-poster-content">
+              <a id="videoPosterPlayLink" class="video-play-circle" href="https://www.youtube.com/watch?v=rSD7jb4Xjq8" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 播放此影片">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </a>
+              <div class="video-poster-title" id="videoPosterTitle">Snow Man「D.D.」MV (YouTube ver.)</div>
+              <div class="video-poster-note" id="videoPosterNote">點擊播放按鈕直接前往 YouTube 官方頻道高清觀看</div>
+              <button type="button" class="video-embed-try-btn" id="videoTryEmbedBtn">嘗試在頁內嵌入播放</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-local-hint" id="videoLocalHint">
+          <span><i class="fa-solid fa-circle-info" aria-hidden="true"></i> 目前以本機檔案（<code>file://</code>）開啟，YouTube 會因安全性限制內嵌播放器（錯誤 153）。改用 VS Code <strong>Live Server</strong> 或 <code>python -m http.server</code> 開啟即可頁內直接播放，或直接點擊縮圖前往 YouTube 觀看。</span>
+        </div>
+
+        <div class="video-meta">
+          <div class="video-info">
+            <h4 id="videoMetaTitle">Snow Man「D.D.」MV (YouTube ver.)</h4>
+            <p id="videoMetaDesc">出道紀念曲｜極致舞蹈同步率與空中翻滾視覺衝擊</p>
+          </div>
+          <div class="channel-box">
+            <a id="videoWatchLink" href="https://www.youtube.com/watch?v=rSD7jb4Xjq8" target="_blank" rel="noopener noreferrer" class="btn-secondary video-action-btn">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 在 YouTube 觀看
+            </a>
+            <a href="https://www.youtube.com/channel/UCuFPaemAaMR8R5cHzjy23dQ" target="_blank" rel="noopener noreferrer" class="btn-primary video-action-btn">
+              <i class="fa-brands fa-youtube yt-icon" aria-hidden="true"></i> 官方頻道
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Member Details Modal -->
+  <div class="modal-overlay" id="memberModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-container">
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="關閉視窗">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="modal-header">
+        <div class="modal-avatar-box" id="modalAvatarBox" role="button" tabindex="0" aria-label="點擊放大寫真照片">
+          <img id="modalAvatarImg" src="" alt="成員寫真" class="modal-avatar-img">
+          <span class="modal-fallback-initial" id="modalFallbackInitial" style="display:none;"></span>
+          <span class="modal-avatar-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+        </div>
+        <div class="modal-name-box">
+          <h3 id="modalName">成員姓名</h3>
+          <p id="modalRomaji">ROMAJI NAME</p>
+          <div class="modal-quick-actions">
+            <button class="modal-action-chip" id="modalSetPenlightBtn" type="button">
+              <i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i> 點亮應援色
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-detail-list">
+        <div class="modal-detail-item">
+          <span>團內擔當 / 專長</span>
+          <span id="modalRole">-</span>
+        </div>
+        <div class="modal-detail-item">
+          <span>官方應援色</span>
+          <span id="modalColor">-</span>
+        </div>
+        <div class="modal-detail-item">
+          <span>個人基本檔案</span>
+          <span id="modalBasicInfo">-</span>
+        </div>
+        <div class="modal-detail-item">
+          <span>代表關鍵字</span>
+          <span id="modalTags">-</span>
+        </div>
+        <div class="modal-detail-item">
+          <span>特色介紹</span>
+          <span id="modalDesc" class="modal-detail-desc">-</span>
+        </div>
+      </div>
+      <div class="modal-nav-footer">
+        <button class="modal-nav-btn" id="modalPrevBtn" type="button" aria-label="上一位成員">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> 上一位
+        </button>
+        <span class="modal-counter" id="modalCounter">1 / 9</span>
+        <button class="modal-nav-btn" id="modalNextBtn" type="button" aria-label="下一位成員">
+          下一位 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="全螢幕圖片檢視">
+    <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="關閉全螢幕圖片">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <div class="lightbox-img-wrapper">
+      <img id="lightboxImg" src="" alt="大圖檢視" class="lightbox-img">
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="回到頁面頂部" title="回到頂部">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Playlist Pop-up Drawer -->
+  <div class="playlist-drawer" id="playlistDrawer" role="region" aria-label="播放清單">
+    <div class="playlist-header">
+      <span><i class="fa-solid fa-music" aria-hidden="true"></i> 站內音樂清單（4 首）</span>
+      <button class="music-btn" id="playlistCloseBtn" type="button" aria-label="關閉播放清單">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <ul class="playlist-list" id="playlistList"></ul>
+  </div>
+
+  <!-- Hidden HTML5 Audio Element -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <!-- Bottom Floating Real Music Player -->
+  <div class="music-bar" role="region" aria-label="音樂播放器">
+    <div class="music-progress-track" id="musicProgressTrack" role="slider" aria-label="播放進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div class="music-progress-rail">
+        <div class="music-progress-fill" id="musicProgressFill"></div>
+      </div>
+    </div>
+    <div class="music-track-info">
+      <div class="music-disc" id="musicDisc" aria-hidden="true">
+        <i class="fa-solid fa-compact-disc"></i>
+      </div>
+      <div class="music-text">
+        <h5>
+          <span id="currentTrackTitle">EMPIRE</span>
+          <span class="music-badge">本機音樂</span>
+        </h5>
+        <p id="currentTrackArtist">Snow Man ｜ 4th Album《RAYS》主打神曲</p>
+      </div>
+    </div>
+
+    <div class="music-center">
+      <div class="music-controls">
+        <button class="music-btn" id="prevTrackBtn" type="button" aria-label="上一首" title="上一首">
+          <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
+        </button>
+        <button class="music-play-btn" id="togglePlayBtn" type="button" aria-label="播放音樂" title="播放 / 暫停">
+          <i class="fa-solid fa-play" id="playIcon" aria-hidden="true"></i>
+        </button>
+        <button class="music-btn" id="nextTrackBtn" type="button" aria-label="下一首" title="下一首">
+          <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="music-time"><span id="musicCurrentTime">00:00</span> / <span id="musicDuration">--:--</span></div>
+    </div>
+
+    <div class="music-right">
+      <a href="#video" class="music-mv-link" id="musicMvLink" style="display:none;">
+        <i class="fa-solid fa-play" aria-hidden="true"></i> 看影片
+      </a>
+      <div class="music-volume-wrap">
+        <button class="music-btn" id="volumeMuteBtn" type="button" aria-label="靜音切換" title="靜音 / 取消靜音">
+          <i class="fa-solid fa-volume-high" id="volumeIcon" aria-hidden="true"></i>
+        </button>
+        <input type="range" id="volumeSlider" class="music-volume-slider" min="0" max="1" step="0.02" value="0.7" aria-label="音量調整">
+      </div>
+      <span class="music-track-count" id="musicTrackCount">1 / 4</span>
+      <div class="sound-waves" id="soundWaves" aria-hidden="true">
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+      </div>
+      <button class="music-btn" id="playlistToggleBtn" type="button" aria-label="開啟播放清單" aria-expanded="false" aria-controls="playlistDrawer" title="播放清單">
+        <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer & Sources -->
+  <footer id="sources">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="brand-title">Snow Man</span>
+        <p>
+          D.D. 舞動奇蹟｜日本星達拓超人氣九人男子偶像團體<br>
+          雪白與炫彩黑，極簡冷色調視覺體驗。
+        </p>
+      </div>
+
+      <div class="footer-sources">
+        <h5>資料來源與官方連結</h5>
+        <ul>
+          <li>
+            <a href="https://starto.jp/" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> STARTO Entertainment 官方網站
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/channel/UCuFPaemAaMR8R5cHzjy23dQ" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-youtube" aria-hidden="true"></i> Snow Man 官方 YouTube 頻道
+            </a>
+          </li>
+          <li>
+            <a href="https://mentrecording.jp/snowman/" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-compact-disc" aria-hidden="true"></i> MENT RECORDING 唱片公司專頁
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Snow Man Fan Tribute. All rights reserved to STARTO Entertainment &amp; MENT RECORDING.</div>
+      <div>Designed with Minimalist Cool-Tone Aesthetic (Snow White &amp; Iridescent Black)</div>
+    </div>
+  </footer>
+
+</body>
+</html>
